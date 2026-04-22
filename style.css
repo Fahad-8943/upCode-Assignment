@@ -1,63 +1,56 @@
+/* =========================================
+   DARK STREETWEAR / MIDNIGHT TECH THEME
+   ========================================= */
+
 /* General Body Styling */
 body {
-    background-color: #fdfaf6; /* Creamy off-white background */
-    color: #4a4a4a; /* Warm dark gray */
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #050505; /* Pitch black */
+    color: #ffffff; /* Pure white text */
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
     margin: 0;
     min-height: 100vh;
 }
 
 /* Navbar */
 .my-navbar {
-    background-color: #ffffff;
-    border-bottom: 2px solid #f0ebe1; /* Soft warm border instead of a drop shadow */
+    background-color: #000000;
+    border-bottom: 1px solid #333333; /* Subtle dark grey separator */
+    padding: 15px 0;
 }
 
 .my-navbar .nav-link {
-    color: #6b6b6b;
-    font-weight: 500;
-    transition: color 0.3s ease;
-}
-
-.my-navbar .nav-link:hover {
-    color: #e07a5f; /* Terracotta Orange */
-}
-
-.my-navbar .nav-link.active {
-    color: #e07a5f;
-    font-weight: bold;
-}
-
-.my-navbar .navbar-brand {
-    color: #e07a5f;
-    font-weight: 800;
-    font-size: 1.5rem;
+    color: #a0a0a0; /* Muted grey for inactive links */
+    font-weight: 700;
+    text-transform: uppercase;
     letter-spacing: 1px;
-}
-
-.my-navbar .navbar-brand:hover {
-    color: #c96a50; /* Slightly darker terracotta on hover */
-}
-
-/* Primary Button Override (Fixes Bootstrap's default blue buttons) */
-.btn-primary {
-    background-color: #e07a5f;
-    border-color: #e07a5f;
     transition: all 0.3s ease;
 }
 
-.btn-primary:hover, .btn-primary:focus, .btn-primary:active {
-    background-color: #c96a50 !important;
-    border-color: #c96a50 !important;
-    box-shadow: 0 4px 8px rgba(224, 122, 95, 0.3) !important;
+.my-navbar .nav-link:hover, 
+.my-navbar .nav-link.active {
+    color: #00f3ff; /* Electric Cyan accent */
+    text-shadow: 0 0 8px rgba(0, 243, 255, 0.4); /* Subtle neon glow */
+}
+
+.my-navbar .navbar-brand {
+    color: #ffffff;
+    font-weight: 900;
+    font-size: 1.8rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
 }
 
 /* Carousel */
 .carousel-item img {
     width: 100%;
     height: 500px;
-    object-fit: contain; /* Ensures images fit without distortion */
-    background-color: #ffffff;
+    object-fit: contain; 
+    background-color: #ffffff; /* Keeps product images looking clean */
+    border-bottom: 1px solid #333333;
+}
+
+#carouselExampleIndicators {
+    margin-bottom: 60px !important;
 }
 
 /* Custom Carousel Buttons */
@@ -65,110 +58,139 @@ body {
 #carouselControlNext {
     width: 50px;
     height: 50px;
-    background-color: #ffffff;
-    border-radius: 50%;
+    background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent black */
+    backdrop-filter: blur(5px);
+    border: 1px solid #ffffff; /* Sharp white ring */
+    border-radius: 0; /* Square buttons for an edgy look */
     top: 50%;
-    transform: translateY(-50%); /* Keeps them perfectly centered vertically */
-    opacity: 0.9;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); /* Softer shadow for the warm theme */
-    margin: 0 20px; /* Pushes them slightly inward from the screen edge */
-    transition: all 0.3s ease;
-}
-
-/* Bootstrap's default chevrons are white. This filter makes them black so they are visible on our white buttons */
-.carousel-control-prev-icon,
-.carousel-control-next-icon {
-    filter: invert(1); 
-    transition: filter 0.3s ease;
+    transform: translateY(-50%); 
+    opacity: 1;
+    margin: 0 20px; 
+    transition: all 0.2s ease;
 }
 
 /* Hover effects */
 #carouselControlPrev:hover,
 #carouselControlNext:hover {
-    background-color: #e07a5f; /* Terracotta Orange */
-    opacity: 1;
-    transform: translateY(-50%) scale(1.1); /* Slight 'pop' effect */
-    box-shadow: 0 6px 16px rgba(224, 122, 95, 0.4); /* Terracotta glowing shadow */
+    background-color: #00f3ff;
+    border-color: #00f3ff;
+    box-shadow: 0 0 15px rgba(0, 243, 255, 0.5);
 }
 
-/* Turns the black icons back to white when hovering over the colored button */
+/* Icons */
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+    transition: filter 0.2s ease;
+}
+
+/* Make icons black when hovering on the cyan button */
 #carouselControlPrev:hover .carousel-control-prev-icon,
 #carouselControlNext:hover .carousel-control-next-icon {
-    filter: invert(0); 
+    filter: invert(1);
 }
 
 /* Dynamic Product Cards */
 .product-card {
-    background: #ffffff;
-    color: #4a4a4a;
-    border: 1px solid #f0ebe1; /* Warm border color */
-    border-radius: 12px;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02); /* Very subtle shadow */
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    background: #0a0a0a; /* Very dark grey, slightly lighter than background */
+    color: #ffffff;
+    border: 1px solid #222222;
+    border-radius: 0; /* Sharp, modern edges */
+    transition: all 0.3s ease;
 }
 
 .product-card:hover {
+    border-color: #00f3ff;
     transform: translateY(-5px);
-    box-shadow: 0 10px 20px rgba(224, 122, 95, 0.15); /* Warm shadow tint on hover */
+    box-shadow: 0 10px 20px rgba(0, 243, 255, 0.1); /* Soft cyan underglow */
 }
 
 .product-img {
     height: 220px;
-    object-fit: contain; /* Keeps product aspect ratio */
+    object-fit: contain; 
     padding: 20px;
-    background-color: #ffffff;
-    border-top-left-radius: 12px;
-    border-top-right-radius: 12px;
+    background-color: #ffffff; /* White background to match the API product images */
+    border-bottom: 1px solid #222222; 
 }
 
 .card-title {
     font-size: 1.1rem;
-    font-weight: 600;
+    font-weight: 700;
+    text-transform: uppercase;
     margin-bottom: 10px;
-    color: #333333;
+    letter-spacing: 0.5px;
 }
 
 .price-tag {
-    font-size: 1.25rem;
-    font-weight: 700;
-    color: #e07a5f; /* Use terracotta for the price to keep the palette cohesive */
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: #ffffff; 
 }
 
-/* About Section */
-.about-section {
-    padding: 60px 0;
+/* Buttons */
+.btn-primary {
+    background-color: #ffffff;
+    color: #000000;
+    border: none;
+    font-weight: 800;
+    text-transform: uppercase;
+    border-radius: 0; /* Sharp corners */
+    letter-spacing: 1px;
+    padding: 10px 20px;
+    transition: all 0.2s ease;
 }
 
-.about-section h1 {
-    font-size: 3rem;
-    margin-bottom: 25px;
-    font-weight: 700;
-    color: #333333;
+.btn-primary:hover, .btn-primary:active {
+    background-color: #00f3ff !important;
+    color: #000000 !important;
+    box-shadow: 0 0 15px rgba(0, 243, 255, 0.4) !important;
+}
+
+/* About & Contact Section Typography */
+.about-section, .container h1, .container h2 {
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 1px;
 }
 
 .about-section p {
-    font-size: 1.15rem;
-    line-height: 1.7;
-    text-align: justify;
-    color: #6b6b6b;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #a0a0a0;
+    border-left: 2px solid #00f3ff;
+    padding-left: 15px;
 }
 
 .about-section img {
-    border-radius: 15px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    border: 1px solid #333333;
+    filter: grayscale(20%); /* Cools down image colors slightly */
 }
 
 /* Forms */
 .form-control {
-    border-radius: 8px;
-    border: 1px solid #e2dcd1; /* Warmer border */
-    padding: 10px 15px;
-    background-color: #fdfaf6; /* Match the off-white body background */
-    color: #4a4a4a;
+    border-radius: 0;
+    border: 1px solid #333333;
+    padding: 12px 15px;
+    background-color: #0a0a0a;
+    color: #ffffff;
+    transition: all 0.3s ease;
+}
+
+.form-control::placeholder {
+    color: #555555;
 }
 
 .form-control:focus {
-    background-color: #ffffff;
-    border-color: #e07a5f;
-    box-shadow: 0 0 0 0.25rem rgba(224, 122, 95, 0.2); /* Terracotta focus ring instead of blue */
+    outline: none;
+    background-color: #000000;
+    color: #ffffff;
+    border-color: #00f3ff;
+    box-shadow: 0 0 10px rgba(0, 243, 255, 0.2);
+}
+
+.form-label {
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #a0a0a0;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
 }
