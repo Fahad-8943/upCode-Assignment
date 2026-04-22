@@ -1,36 +1,174 @@
+/* General Body Styling */
 body {
-  height: 100vh;
-
-  margin: 0;
-
-
-  background:
-    radial-gradient(circle at top, #1e90ff, transparent 60%),
-    radial-gradient(circle at bottom, #8a2be2, transparent 60%),
-    linear-gradient(135deg, #0a0f3c, #1a0033);
+    background-color: #fdfaf6; /* Creamy off-white background */
+    color: #4a4a4a; /* Warm dark gray */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    min-height: 100vh;
 }
 
+/* Navbar */
 .my-navbar {
-    background:
-    linear-gradient(135deg, #0a0f3c, #1a0033);
+    background-color: #ffffff;
+    border-bottom: 2px solid #f0ebe1; /* Soft warm border instead of a drop shadow */
 }
 
 .my-navbar .nav-link {
-    color: #fff;
+    color: #6b6b6b;
+    font-weight: 500;
+    transition: color 0.3s ease;
 }
+
 .my-navbar .nav-link:hover {
-    color: #1e90ff;
+    color: #e07a5f; /* Terracotta Orange */
 }
+
 .my-navbar .nav-link.active {
-    color: #8a2be2;
-}
-.my-navbar .navbar-brand {
-    color: #fff;
+    color: #e07a5f;
     font-weight: bold;
 }
-.my-navbar .navbar-brand:hover {
-    color: #1e90ff;
+
+.my-navbar .navbar-brand {
+    color: #e07a5f;
+    font-weight: 800;
+    font-size: 1.5rem;
+    letter-spacing: 1px;
 }
-.my-navbar .navbar-brand:active {
-    color: #8a2be2;
+
+.my-navbar .navbar-brand:hover {
+    color: #c96a50; /* Slightly darker terracotta on hover */
+}
+
+/* Primary Button Override (Fixes Bootstrap's default blue buttons) */
+.btn-primary {
+    background-color: #e07a5f;
+    border-color: #e07a5f;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover, .btn-primary:focus, .btn-primary:active {
+    background-color: #c96a50 !important;
+    border-color: #c96a50 !important;
+    box-shadow: 0 4px 8px rgba(224, 122, 95, 0.3) !important;
+}
+
+/* Carousel */
+.carousel-item img {
+    width: 100%;
+    height: 500px;
+    object-fit: contain; /* Ensures images fit without distortion */
+    background-color: #ffffff;
+}
+
+/* Custom Carousel Buttons */
+#carouselControlPrev,
+#carouselControlNext {
+    width: 50px;
+    height: 50px;
+    background-color: #ffffff;
+    border-radius: 50%;
+    top: 50%;
+    transform: translateY(-50%); /* Keeps them perfectly centered vertically */
+    opacity: 0.9;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); /* Softer shadow for the warm theme */
+    margin: 0 20px; /* Pushes them slightly inward from the screen edge */
+    transition: all 0.3s ease;
+}
+
+/* Bootstrap's default chevrons are white. This filter makes them black so they are visible on our white buttons */
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+    filter: invert(1); 
+    transition: filter 0.3s ease;
+}
+
+/* Hover effects */
+#carouselControlPrev:hover,
+#carouselControlNext:hover {
+    background-color: #e07a5f; /* Terracotta Orange */
+    opacity: 1;
+    transform: translateY(-50%) scale(1.1); /* Slight 'pop' effect */
+    box-shadow: 0 6px 16px rgba(224, 122, 95, 0.4); /* Terracotta glowing shadow */
+}
+
+/* Turns the black icons back to white when hovering over the colored button */
+#carouselControlPrev:hover .carousel-control-prev-icon,
+#carouselControlNext:hover .carousel-control-next-icon {
+    filter: invert(0); 
+}
+
+/* Dynamic Product Cards */
+.product-card {
+    background: #ffffff;
+    color: #4a4a4a;
+    border: 1px solid #f0ebe1; /* Warm border color */
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02); /* Very subtle shadow */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(224, 122, 95, 0.15); /* Warm shadow tint on hover */
+}
+
+.product-img {
+    height: 220px;
+    object-fit: contain; /* Keeps product aspect ratio */
+    padding: 20px;
+    background-color: #ffffff;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+}
+
+.card-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #333333;
+}
+
+.price-tag {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #e07a5f; /* Use terracotta for the price to keep the palette cohesive */
+}
+
+/* About Section */
+.about-section {
+    padding: 60px 0;
+}
+
+.about-section h1 {
+    font-size: 3rem;
+    margin-bottom: 25px;
+    font-weight: 700;
+    color: #333333;
+}
+
+.about-section p {
+    font-size: 1.15rem;
+    line-height: 1.7;
+    text-align: justify;
+    color: #6b6b6b;
+}
+
+.about-section img {
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+/* Forms */
+.form-control {
+    border-radius: 8px;
+    border: 1px solid #e2dcd1; /* Warmer border */
+    padding: 10px 15px;
+    background-color: #fdfaf6; /* Match the off-white body background */
+    color: #4a4a4a;
+}
+
+.form-control:focus {
+    background-color: #ffffff;
+    border-color: #e07a5f;
+    box-shadow: 0 0 0 0.25rem rgba(224, 122, 95, 0.2); /* Terracotta focus ring instead of blue */
 }
