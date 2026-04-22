@@ -1,0 +1,36 @@
+body {
+  height: 100vh;
+
+  margin: 0;
+
+
+  background:
+    radial-gradient(circle at top, #1e90ff, transparent 60%),
+    radial-gradient(circle at bottom, #8a2be2, transparent 60%),
+    linear-gradient(135deg, #0a0f3c, #1a0033);
+}
+
+.my-navbar {
+    background:
+    linear-gradient(135deg, #0a0f3c, #1a0033);
+}
+
+.my-navbar .nav-link {
+    color: #fff;
+}
+.my-navbar .nav-link:hover {
+    color: #1e90ff;
+}
+.my-navbar .nav-link.active {
+    color: #8a2be2;
+}
+.my-navbar .navbar-brand {
+    color: #fff;
+    font-weight: bold;
+}
+.my-navbar .navbar-brand:hover {
+    color: #1e90ff;
+}
+.my-navbar .navbar-brand:active {
+    color: #8a2be2;
+}
